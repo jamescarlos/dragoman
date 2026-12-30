@@ -32,6 +32,13 @@ That switch is a NicGiga S25-2402P. OpenWrt has no image for it yet; its board s
 image (or copy them onto a running switch), fill in `/etc/config/dragoman`, enable the service. It logs to the
 system log (`logread -e dragoman`).
 
+1. Download the binary for the switch's processor from the [latest release](https://github.com/wmcparla/dragoman/releases/latest). Every
+   Realtek switch uses `dragoman-switch-linux-mips-softfloat`.
+2. Copy it to the switch's `/tmp`, make it executable and run it with `-probe`, which changes nothing.
+3. Install it with its service and settings file. Leave `apply '0'`, adopt the switch in UniFi ("Adoption", below), and set its ports
+   there to match how the switch is configured now.
+4. When the log shows only changes you expect, set `apply '1'` and restart the service.
+
 ## Using it on another switch
 
 What it takes depends on what the switch runs. Only the RTL9302D switch has been done.
@@ -65,7 +72,7 @@ For a switch that already runs OpenWrt:
    "Proven on hardware" does, and turn off in the settings what does not work.
 6. **PoE.** The agent uses OpenWrt's `realtek-poe` daemon or the kernel's PoE drivers, whichever the switch has
    ("PoE", below). We have no report from a switch with PoE yet.
-7. **First run.** Dry run, then apply with the rollback on, as in the README's quick start. Keep another way in, such as the serial console. Test the rollback on purpose before you rely on
+7. **First run.** Dry run, then apply with the rollback on, as under "Installing", above. Keep another way in, such as the serial console. Test the rollback on purpose before you rely on
    it.
 
 A pull request that makes a switch work better is welcome: say what you ran it on and what you saw (`CONTRIBUTING.md`).

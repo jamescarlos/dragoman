@@ -153,10 +153,10 @@ class Pins:
         """A urllib handler whose connections check the server certificate against the pin."""
         return _Handler(self)
 
-    def https(self, host, port, timeout):
+    def https(self, host, port, timeout, context=None):
         """An http.client connection that checks the server certificate against the pin each time it connects, before
-        it sends a request."""
-        return _PinnedHTTPS(self, host, port, timeout=timeout, context=ssl._create_unverified_context())
+        it sends a request. `context` is for a switch whose TLS is too old for Python's own settings."""
+        return _PinnedHTTPS(self, host, port, timeout=timeout, context=context or ssl._create_unverified_context())
 
 
 def _named():

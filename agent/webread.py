@@ -1,5 +1,5 @@
 """How the agent reads the answers of the web services it asks: the controller's API, RESTCONF, RouterOS's REST,
-EnGenius's EPC, and the web pages of SwOS Lite, TP-Link Easy Smart, Zyxel GS1200, Netgear GS308Ev4, Horaco, Cisco SG200 and RTLPlayground switches (plain HTTP).
+EnGenius's EPC, and the web pages of SwOS Lite, TP-Link Easy Smart, Zyxel GS1200, Netgear GS308Ev4, Horaco, Cisco SG200 and RTLPlayground switches (plain HTTP; the SG200-26 over HTTPS).
 
 The HTTPS ones are trusted peers (a checked or pinned certificate), and still: an answer is read up to a limit, so one that never
 ends cannot fill the memory, one that comes a byte at a time cannot hold the agent (deadline(), within()), nor can a read made of

@@ -9,7 +9,7 @@ CLASSES = {"cisco": ("cisco", "CiscoBackend"), "routeros": ("routeros", "RouterO
            "fastiron": ("fastiron", "FastIronBackend"), "sg200": ("sg200", "SG200Backend"), "linuxbridge": ("linuxbridge", "LinuxBridgeBackend"),
            "sg350": ("sg350", "SG350Backend"), "edgeswitch": ("edgeswitch", "EdgeSwitchBackend"), "dellos6": ("dellos6", "DellOs6Backend"), "engenius": ("engenius", "EnGeniusBackend"),
            "mobilityexpress": ("mobilityexpress", "MobilityExpressBackend"),
-           "sg300": ("sg300", "Sg300Backend"),
+           "sg300": ("sg300", "Sg300Backend"), "sx200": ("sx200", "Sx200Backend"),
            "edgeos": ("edgeos", "EdgeOSBackend"),
            "cisco12": ("cisco12", "Cisco12Backend")}
 

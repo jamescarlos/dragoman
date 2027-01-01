@@ -12,7 +12,7 @@ repository's GitHub container registry for every `v*` tag (`.github/workflows/ci
 the folder, fill in the files, `docker compose up -d`, check the log for the commands the agent would send (it starts
 with `CISCO_APPLY=0`), then adopt each device in the controller. For another switch, start from its settings file in the same
 folder: `mikrotik.env`, `mikrotik-swos.env`, `mikrotik-swos-full.env`, `tplink.env`, `zyxel.env`, `horaco.env`, `rtlplayground.env`, `juniper.env`,
-`icx.env`, `edgeswitch.env`, `dellos6.env`, `sg350.env`, `sg300.env`, `snmp.env`, `netgear_nsdp.env`, `edgerouter.env`, `netgear_web.env` or `mobilityexpress.env`. With `sg200.env`, [make and mount its login file](sg200.md) instead of putting a password in an env file.
+`icx.env`, `edgeswitch.env`, `dellos6.env`, `sg350.env`, `sg300.env`, `sx200.env`, `snmp.env`, `netgear_nsdp.env`, `edgerouter.env`, `netgear_web.env` or `mobilityexpress.env`. With `sg200.env`, [make and mount its login file](sg200.md) instead of putting a password in an env file.
 
 ## Setting up by hand
 
@@ -199,7 +199,7 @@ the two differ or when the code reads a variable that is not in it.
 |---|---|---|---|
 | `INFORM_URL` | `http://controller:8080/inform` | all | The controller's inform URL, `http://<controller>:8080/inform`. |
 | `STATE_DIR` | `/state` | all | Where the agent keeps its key, the controller's config texts, its message log, the heartbeat and the switch's pinned identity. Mount a volume here; it must be writable by the container's user (uid 1000). |
-| `DEVICE_BACKEND` | `sim` | all | `sim` (a simulated switch with made-up traffic), `cisco` (a Catalyst on IOS-XE, `docs/cisco.md`), `cisco12` (a Catalyst on classic IOS 12.2 over SSH, `docs/cisco12.md`), `routeros` (a MikroTik, `docs/routeros.md`), `swos` (a MikroTik on SwOS Lite, `docs/swos.md`), `swos_full` (a MikroTik on full SwOS, `docs/swos_full.md`), `homeplug` (a read-only powerline pair, `docs/homeplug.md`), `tplink` (a TP-Link Easy Smart, `docs/tplink.md`), `zyxel` (a Zyxel GS1200, `docs/zyxel.md`), `netgear_web` (a Netgear GS308Ev4, `docs/netgear_web.md`), `horaco` (a Horaco or the same switch under another brand, `docs/horaco.md`), `rtlplayground` (an RTL8372 or RTL8373 switch on RTLPlayground, `docs/rtlplayground.md`), `junos` (a Juniper EX or QFX, `docs/junos.md`), `fastiron` (a Brocade or Ruckus ICX, `docs/fastiron.md`), `edgeswitch` (a Ubiquiti EdgeSwitch, `docs/edgeswitch.md`), `dellos6` (a Dell N-Series, `docs/dellos6.md`), `sg200` (an eight-port Cisco SG200, read-only, `docs/sg200.md`), `sg350` (a Cisco of the 350 and 550 series, `docs/sg350.md`), `sg300` (a Cisco 300 series on firmware 1.x over SSH, read-only, `docs/sg300.md`), `linuxbridge` (a Linux bridge, read-only, `docs/linuxbridge.md`), `snmp` (TP-Link Omada, Netgear and others, read-only but for the GS348T and older Catalysts, `docs/snmp.md`), `netgear_nsdp` (a Netgear ProSAFE Plus over NSDP, `docs/netgear-nsdp.md`) or `mobilityexpress` (an access point of a Cisco Mobility Express, `docs/mobilityexpress.md`), `edgeos` (an EdgeRouter, presented to the controller as a UniFi gateway, read-only, `docs/edgeos.md`). |
+| `DEVICE_BACKEND` | `sim` | all | `sim` (a simulated switch with made-up traffic), `cisco` (a Catalyst on IOS-XE, `docs/cisco.md`), `cisco12` (a Catalyst on classic IOS 12.2 over SSH, `docs/cisco12.md`), `routeros` (a MikroTik, `docs/routeros.md`), `swos` (a MikroTik on SwOS Lite, `docs/swos.md`), `swos_full` (a MikroTik on full SwOS, `docs/swos_full.md`), `homeplug` (a read-only powerline pair, `docs/homeplug.md`), `tplink` (a TP-Link Easy Smart, `docs/tplink.md`), `zyxel` (a Zyxel GS1200, `docs/zyxel.md`), `netgear_web` (a Netgear GS308Ev4, `docs/netgear_web.md`), `horaco` (a Horaco or the same switch under another brand, `docs/horaco.md`), `rtlplayground` (an RTL8372 or RTL8373 switch on RTLPlayground, `docs/rtlplayground.md`), `junos` (a Juniper EX or QFX, `docs/junos.md`), `fastiron` (a Brocade or Ruckus ICX, `docs/fastiron.md`), `edgeswitch` (a Ubiquiti EdgeSwitch, `docs/edgeswitch.md`), `dellos6` (a Dell N-Series, `docs/dellos6.md`), `sg200` (an eight-port Cisco SG200, read-only, `docs/sg200.md`), `sx200` (a Cisco SG200-26, read-only, `docs/sx200.md`), `sg350` (a Cisco of the 350 and 550 series, `docs/sg350.md`), `sg300` (a Cisco 300 series on firmware 1.x over SSH, read-only, `docs/sg300.md`), `linuxbridge` (a Linux bridge, read-only, `docs/linuxbridge.md`), `snmp` (TP-Link Omada, Netgear and others, read-only but for the GS348T and older Catalysts, `docs/snmp.md`), `netgear_nsdp` (a Netgear ProSAFE Plus over NSDP, `docs/netgear-nsdp.md`) or `mobilityexpress` (an access point of a Cisco Mobility Express, `docs/mobilityexpress.md`), `edgeos` (an EdgeRouter, presented to the controller as a UniFi gateway, read-only, `docs/edgeos.md`). |
 | `SWITCH_TYPE` | unset | most | Instead of `DEVICE_BACKEND`, with the four below: general names for the chosen switch's own settings ("Settings in a file", above). |
 | `SWITCH_HOST` | unset | most | For its `..._HOST`. |
 | `SWITCH_USER` | unset | most | For its `..._USER`. |
@@ -408,6 +408,13 @@ the two differ or when the code reads a variable that is not in it.
 | `SG200_UPLINK_PORT` | unset | sg200 | Port on that neighbour. Set with `SG200_UPLINK_MAC`. |
 | `SG200_UPLINK_SOURCE` | unset | sg200 | The address to look for on the uplink if the neighbour sends from a different MAC. |
 | `SG200_UPLINK_VLAN` | `1` | sg200 | The VLAN on which to look for that address. |
+| `SX200_HOST` | required | sx200 | The switch's management address. |
+| `SX200_PORT` | `443` | sx200 | Its HTTPS port. The agent does not use HTTP. |
+| `SX200_USER` | required | sx200 | Its login (`docs/sx200.md`). |
+| `SX200_PW` | required | sx200 | Its password. Keep it in an env file. |
+| `SX200_READ_EVERY` | `60` | sx200 | Seconds between reads (30-240). |
+| `SX200_UPLINK` | unset | sx200 | UniFi port number of the uplink (unset or `0`: the port the agent takes it to be). |
+| `SX200_REPIN` | `0` | sx200 | `1` replaces the pinned TLS certificate with what the switch presents next, once per start; unset it afterwards. |
 | `SG350_HOST` | required | sg350 | The switch's management address. |
 | `SG350_PORT` | `22` | sg350 | Its SSH port. |
 | `SG350_USER` | required | sg350 | Its login (`docs/sg350.md`). |

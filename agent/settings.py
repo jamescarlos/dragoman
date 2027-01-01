@@ -23,7 +23,7 @@ import portcfg
 
 EX_CONFIG = 78   # sysexits.h: configuration error
 # A variable with one of these prefixes that is not in SPEC is a typo or a leftover, never ignored silently.
-PREFIXES = ("DEVICE_", "SWITCH_", "PLC_", "CISCO_", "CISCO12_", "ROUTEROS_", "SWOS_", "TPLINK_", "ZYXEL_", "HORACO_", "RTLP_", "JUNOS_", "FASTIRON_", "EDGESWITCH_", "DELLOS6_", "SG200_", "SG300_", "SG350_", "SNMP_", "EDGEOS_", "GS348T_", "CATALYST_", "ARUBA1930_", "EPC_", "NETGEAR_", "MOBILITYEXPRESS_", "LINUXBRIDGE_", "CONTROLLER_", "HEARTBEAT_")
+PREFIXES = ("DEVICE_", "SWITCH_", "PLC_", "CISCO_", "CISCO12_", "ROUTEROS_", "SWOS_", "TPLINK_", "ZYXEL_", "HORACO_", "RTLP_", "JUNOS_", "FASTIRON_", "EDGESWITCH_", "DELLOS6_", "SG200_", "SX200_", "SG300_", "SG350_", "SNMP_", "EDGEOS_", "GS348T_", "CATALYST_", "ARUBA1930_", "EPC_", "NETGEAR_", "MOBILITYEXPRESS_", "LINUXBRIDGE_", "CONTROLLER_", "HEARTBEAT_")
 
 
 class Setting(NamedTuple):
@@ -231,7 +231,7 @@ SPEC = [
     Setting("STATE_DIR", "/state", "all", None,
             "Where the agent keeps its key, the controller's config texts, its message log, the heartbeat and the "
             "switch's pinned identity. Mount a volume here; it must be writable by the container's user (uid 1000)."),
-    Setting("DEVICE_BACKEND", "sim", "all", choice("sim", "cisco", "cisco12", "routeros", "swos", "swos_full", "tplink", "zyxel", "netgear_web", "horaco", "rtlplayground", "junos", "fastiron", "edgeswitch", "dellos6", "sg350", "sg300", "snmp", "engenius", "sg200", "netgear_nsdp", "edgeos",
+    Setting("DEVICE_BACKEND", "sim", "all", choice("sim", "cisco", "cisco12", "routeros", "swos", "swos_full", "tplink", "zyxel", "netgear_web", "horaco", "rtlplayground", "junos", "fastiron", "edgeswitch", "dellos6", "sg350", "sg300", "snmp", "engenius", "sg200", "sx200", "netgear_nsdp", "edgeos",
                                              "mobilityexpress", "linuxbridge", "homeplug"),
             "`sim` (a simulated switch with made-up traffic), `cisco` (a Catalyst on IOS-XE, `docs/cisco.md`), `cisco12` (a Catalyst on classic IOS 12.2 over SSH, `docs/cisco12.md`), `routeros` (a "
             "MikroTik, `docs/routeros.md`), `swos` (a MikroTik on SwOS Lite, `docs/swos.md`), "
@@ -242,7 +242,7 @@ SPEC = [
             "`docs/horaco.md`), `rtlplayground` (an RTL8372 or RTL8373 switch on RTLPlayground, `docs/rtlplayground.md`), "
             "`junos` (a Juniper EX or QFX, `docs/junos.md`), `fastiron` (a Brocade or Ruckus ICX, `docs/fastiron.md`), "
             "`edgeswitch` (a Ubiquiti EdgeSwitch, `docs/edgeswitch.md`), `dellos6` (a Dell N-Series, `docs/dellos6.md`), `sg200` (an eight-port Cisco SG200, read-only, "
-            "`docs/sg200.md`), `sg350` (a Cisco of the 350 and 550 series, "
+            "`docs/sg200.md`), `sx200` (a Cisco SG200-26, read-only, `docs/sx200.md`), `sg350` (a Cisco of the 350 and 550 series, "
             "`docs/sg350.md`), `sg300` (a Cisco 300 series on firmware 1.x over SSH, read-only, `docs/sg300.md`), `linuxbridge` (a Linux bridge, read-only, `docs/linuxbridge.md`), `snmp` (TP-Link Omada, Netgear "
             "and others, read-only but for the GS348T and older Catalysts, `docs/snmp.md`), `netgear_nsdp` (a Netgear "
             "ProSAFE Plus over NSDP, `docs/netgear-nsdp.md`) or `mobilityexpress` (an access point of a Cisco Mobility Express, "
@@ -673,6 +673,16 @@ SPEC = [
     Setting("SG200_UPLINK_PORT", None, "sg200", integer(1), "Port on that neighbour. Set with `SG200_UPLINK_MAC`."),
     Setting("SG200_UPLINK_SOURCE", None, "sg200", mac, "The address to look for on the uplink if the neighbour sends from a different MAC."),
     Setting("SG200_UPLINK_VLAN", "1", "sg200", integer(1, 4094), "The VLAN on which to look for that address."),
+    # Cisco 200 series on firmware 1.4 backend
+    Setting("SX200_HOST", None, "sx200", host, "The switch's management address.", required=True),
+    Setting("SX200_PORT", "443", "sx200", integer(1, 65535), "Its HTTPS port. The agent does not use HTTP."),
+    Setting("SX200_USER", None, "sx200", None, "Its login (`docs/sx200.md`).", required=True),
+    Setting("SX200_PW", None, "sx200", None, "Its password. Keep it in an env file.", secret=True, required=True),
+    Setting("SX200_READ_EVERY", "60", "sx200", integer(30, 240), "Seconds between reads (30-240)."),
+    Setting("SX200_UPLINK", None, "sx200", integer(0),
+            "UniFi port number of the uplink (unset or `0`: the port the agent takes it to be).", empty_ok=True),
+    Setting("SX200_REPIN", "0", "sx200", flag,
+            "`1` replaces the pinned TLS certificate with what the switch presents next, once per start; unset it afterwards."),
     # Cisco 350 and 550 series backend
     Setting("SG350_HOST", None, "sg350", host, "The switch's management address.", required=True),
     Setting("SG350_PORT", "22", "sg350", integer(1, 65535), "Its SSH port."),
@@ -875,7 +885,7 @@ SPEC = [
 BY_NAME = {s.name: s for s in SPEC}
 SCOPES = {"all": "all", "general": "most", "real": "all but sim", "sim": "sim", "cisco": "cisco", "routeros": "routeros",
           "swos": "swos", "swos_full": "swos_full", "swos_any": "swos, swos_full", "tplink": "tplink", "zyxel": "zyxel", "netgear_web": "netgear_web", "horaco": "horaco", "rtlplayground": "rtlplayground", "junos": "junos", "fastiron": "fastiron", "edgeswitch": "edgeswitch", "dellos6": "dellos6", "sg350": "sg350",
-          "sg200": "sg200", "sg300": "sg300", "netgear_nsdp": "netgear_nsdp", "snmp": "snmp", "cisco12": "cisco12", "edgeos": "edgeos", "engenius": "engenius",
+          "sg200": "sg200", "sx200": "sx200", "sg300": "sg300", "netgear_nsdp": "netgear_nsdp", "snmp": "snmp", "cisco12": "cisco12", "edgeos": "edgeos", "engenius": "engenius",
           "mobilityexpress": "mobilityexpress", "linuxbridge": "linuxbridge", "homeplug": "homeplug", "image": "health check"}
 
 
@@ -1058,7 +1068,7 @@ def validate(env):
                 errors.append(f"{name}: expected an address of the neighbouring switch")
         if not env.get("SG200_UPLINK_MAC") and (env.get("SG200_UPLINK_SOURCE") or env.get("SG200_UPLINK_VLAN")):
             errors.append("SG200_UPLINK_SOURCE and SG200_UPLINK_VLAN need SG200_UPLINK_MAC and SG200_UPLINK_PORT")
-    if backend in ("routeros", "swos", "swos_full", "tplink", "zyxel", "netgear_web", "horaco", "rtlplayground", "junos", "fastiron", "edgeswitch", "dellos6", "sg200", "sg350", "snmp", "netgear_nsdp", "mobilityexpress", "linuxbridge", "edgeos"):
+    if backend in ("routeros", "swos", "swos_full", "tplink", "zyxel", "netgear_web", "horaco", "rtlplayground", "junos", "fastiron", "edgeswitch", "dellos6", "sg200", "sx200", "sg350", "snmp", "netgear_nsdp", "mobilityexpress", "linuxbridge", "edgeos"):
         can = OPTIONAL.get(backend, frozenset())
         off = sorted({f for f in env.get("DEVICE_FEATURES_OFF", "").split(",") if f} - can)
         if off:

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResponseData>
+<DeviceConfiguration>
+<version>1.0</version>
+</DeviceConfiguration>
+<ActionStatus>
+<requestURL>StatisticsList</requestURL>
+<statusCode>-1</statusCode>
+<statusString>Cannot find the section StatisticsList !</statusString>
+</ActionStatus>
+</ResponseData>

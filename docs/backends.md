@@ -26,6 +26,7 @@ These exist; each guide says what it has run on.
 | `dellos6` | Dell N-Series on DNOS 6 | `dellos6.py`, `dellos6_plan.py`, `dellos6_l3.py` | `docs/dellos6.md` |
 | `linuxbridge` | Linux bridge with physical Ethernet ports, read-only over SSH | `linuxbridge.py` | `docs/linuxbridge.md` |
 | `sg200` | Cisco SG200-08P and SG200-08, read-only | `sg200.py`, `sg200_web.py` | `docs/sg200.md` |
+| `sx200` | Cisco SG200-26 on firmware 1.4, read-only | `sx200.py`, `sx200_web.py` | `docs/sx200.md` |
 | `sg350` | Cisco 350 and 550 series | `sg350.py`, `sg350_plan.py` | `docs/sg350.md` |
 | `netgear_nsdp` | Netgear ProSAFE Plus (GS108PEv2, GS116Ev2, JGS516PE; JGS516PE untested) | `netgear_nsdp.py` | `docs/netgear-nsdp.md` |
 | `snmp` | others, read-only; a Netgear GS348T can be changed | `snmp.py`, `gs348t.py` | `docs/snmp.md`, `docs/gs348t.md` |

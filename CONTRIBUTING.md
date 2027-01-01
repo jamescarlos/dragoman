@@ -117,6 +117,8 @@ at the top. These exist and need somebody with the hardware:
 - **Brocade and Ruckus ICX** (`docs/fastiron.md`): showing and changing a port's untagged VLAN have run on one ICX7250-24P. Reports of
   tagged VLANs, PoE and other models come first, then link aggregation and port speeds.
 - **Cisco SG200-08P** (`docs/sg200.md`) reads one real switch on 1.0.8.3. Reports from the SG200-08 and from an SG200-08P delivering power would help. Keep login files and raw pages private.
+- **Cisco SG200-26** (`docs/sx200.md`, next release) is shown only, read from one real switch on 1.4.10.6. Reports from other SG200, SF200 and SG300 models on
+  firmware 1.4 come first, then link aggregations, LLDP neighbours and the ports' VLANs.
 - **Cisco SG350** and the rest of the 350 and 550 series (`docs/sg350.md`): written from the command reference, run on a simulated switch only. A
   read-only report from a real one comes first.
 - **Ubiquiti EdgeSwitch** (`docs/edgeswitch.md`): VLANs and most port settings work on one ES-16-XG. Reports from other models come first,

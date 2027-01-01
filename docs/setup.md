@@ -49,7 +49,7 @@ Cisco Catalyst 3850 and 3650, Juniper EX and QFX (ELS), MikroTik (RouterOS 7, Sw
 Cisco 350 and 550 series, and others that are only shown over SNMP.
 
 **Not yet:** Netgear ProSAFE Plus over NSDP (it depends on the container's network),
-the Cisco SG200, access points, Linux bridges and HomePlug. They start from [an example file](deploy.md).
+the Cisco SG200 (both backends), access points, Linux bridges and HomePlug. They start from [an example file](deploy.md).
 
 **A Catalyst or a Juniper** names more or fewer ports than it has on the front, so setup shows the list it worked out and asks whether it is right. Compare it with the
 switch, uplink module and all, and type the list if it is not.

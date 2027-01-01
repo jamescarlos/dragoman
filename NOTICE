@@ -214,6 +214,16 @@ Copyright Realtek Semiconductor Corp.
 Taken for esp32/ (no code): the register numbers, the layout of the counters and tables and the meaning of the chip ID, rewritten in
 esp32/main/rtl8370.c and checked on one switch.
 
+dell-x1018-custom-firmware (https://github.com/sebafudi/dell-x1018-custom-firmware) and beacon (https://github.com/MTG-Thomas/beacon)
+--------------------------------------------------------------------------------------------------------------------------------
+Copyright their authors; MIT License, and GNU Affero General Public License v3.0.
+
+Facts only, no code: what some values mean in the status of a related Dell switch (docs/classic-api/layer2.md there), and how an SG300 on
+firmware 1.4.2.4 takes a login (manager/internal/c1200/sg.go). Used in agent/sx200.py and agent/sx200_web.py.
+
+tests/fixtures/sx200/ has answers of a Cisco SG200-26 with the addresses and names replaced, among them a few dozen lines of one of its web pages
+(copyright Cisco Systems, Inc.), as the format agent/sx200.py has to read.
+
 RTL8XXX-Switch (https://github.com/tomazas/RTL8XXX-Switch)
 ----------------------------------------------------------
 Taken for docs/esp32.md (no code): that the chip answers on the wires of its settings memory at 0xB8, the byte order there, and the format of the memory's contents.

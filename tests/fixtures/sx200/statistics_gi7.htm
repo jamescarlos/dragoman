@@ -1,0 +1,121 @@
+<INPUT  type=hidden Name=statInterface$query   value="OK" SIZE="20" MAXLENGTH="20">
+<INPUT  TYPE=HIDDEN NAME=ifIndex$query   value="55" SIZE="20" MAXLENGTH="20">
+<script>
+</script>
+<table width="100%" ID="Table1"><tr><td class="formBody">
+<script>
+</script>
+<tr>
+<td class="ctrlSpacing" style="vertical-align:top">
+<script>
+pgTkn.createLocalizedLabel("", "left", "rdoNoRefresh","lblRefRate", false,"1260001");
+</script>
+</td>
+<td class="ctrlSpacing" style="width:100%;">
+<script>
+</script>
+</td>
+</tr>
+<tr>
+<td colspan="2" >
+<script>
+</script>
+</td>
+</tr>
+<tr>
+<td >
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifInOctets$query","lblTotalBytes", false,"1260005");
+</script>
+</td>
+<script>
+writeFormattedNumber("4294000000",pgTkn,"TotalBytesNum","","StringCell");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifInUcastPkts$query","lblUnicastPackets", false,"1260006");
+</script>
+</td>
+<script>
+writeFormattedNumber("190940745",pgTkn,"UnicastPacketsNum","","StringCell ctrlSpacing");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifInMulticastPkts$query","lblMulticastPackets", false,"1260007");
+</script>
+</td>
+<script>
+writeFormattedNumber("210936989",pgTkn,"MulticastPacketsNum","","StringCell ctrlSpacing");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifInBroadcastPkts$query","lblBroadcastPackets", false,"1260008");
+</script>
+</td>
+<script>
+writeFormattedNumber("55935118",pgTkn,"BroadcastPacketsNum","","StringCell ctrlSpacing");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "","lblPacketsError", false,"1260009");
+</script>
+<INPUT  TYPE=HIDDEN NAME=ifInErrors$query disabled   value="0" SIZE="20" MAXLENGTH="20">
+<INPUT  TYPE=HIDDEN NAME=etherStatsCRCAlignErrors$query disabled   value="0" SIZE="20" MAXLENGTH="20">
+<script>
+writeFormattedNumber((parseFloat(formele['ifInErrors$query'].value)).toString(),pgTkn,"PacketsErrorNum","","StringCell ctrlSpacing");
+</script>
+<tr>
+<tr>
+<td colspan="2" >
+<script>
+</script>
+</td>
+</tr>
+<tr>
+<td >
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifHCOutOctets$query","lblTotalBytesBottom", false,"1260011");
+</script>
+</td>
+<script>
+writeFormattedNumber("12345678901234",pgTkn,"TotalBytesBottomNum","","StringCell");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifOutUcastPkts$query","lblUnicastPacketsBottom", false,"1260012");
+</script>
+</td>
+<script>
+writeFormattedNumber("1436439482",pgTkn,"UnicastPacketsBottomNum","","StringCell ctrlSpacing");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifOutMulticastPkts$query","lblMulticastPacketsBottom", false,"1260013");
+</script>
+</td>
+<script>
+writeFormattedNumber("12077606",pgTkn,"lblMulticastPacketsBottomNum","","StringCell ctrlSpacing");
+</script>
+</tr>
+<tr>
+<td class="ctrlSpacing">
+<script>
+pgTkn.createLocalizedLabel("", "left", "ifOutBroadcastPkts$query","lblBroadcastPacketsBottom", false,"1260014");
+</script>
+</td>
+<script>
+writeFormattedNumber("6402936",pgTkn,"BroadcastPacketsBottomNum","","StringCell ctrlSpacing");
+</script>
+<INPUT  type=hidden Name=statInterface$endQuery   value="OK" SIZE="20" MAXLENGTH="20">

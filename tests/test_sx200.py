@@ -259,6 +259,13 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(len(self.switch.logins), 3)
         self.assertNotIn("/elsewhere", self.switch.requests)
 
+    def test_a_session_that_ends_before_every_reading(self):
+        """As on the real switch: it ends a session after a minute without a request."""
+        for reading in range(1, 6):
+            self.assertEqual(len(self.unit.read_state()[0]), 26)
+            self.assertEqual(len(self.switch.logins), reading)
+            self.switch.end = [SYSTEM]
+
     def test_a_refused_login_waits_ten_minutes_and_is_not_logged(self):
         self.switch.code, now = "4", 1000
         with mock.patch.object(web.time, "monotonic", side_effect=lambda: now), self.assertLogs(level="DEBUG") as logs:
